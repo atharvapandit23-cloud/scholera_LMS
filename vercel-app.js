@@ -80,14 +80,14 @@ function validText(value, maxLength) {
   return typeof value === 'string' && value.trim().length > 0 && value.length <= maxLength;
 }
 
-function requireProfessor(req, res, next) {
-  const expected = Buffer.from(process.env.ADMIN_PASSWORD || '');
-  const provided = Buffer.from(req.get('x-admin-password') || '');
-  if (!expected.length || provided.length !== expected.length || !crypto.timingSafeEqual(provided, expected)) {
-    return res.status(401).json({ error: 'Professor password required.' });
-  }
-  next();
-}
+// function requireProfessor(req, res, next) {
+//   const expected = Buffer.from(process.env.ADMIN_PASSWORD || '');
+//   const provided = Buffer.from(req.get('x-admin-password') || '');
+//   if (!expected.length || provided.length !== expected.length || !crypto.timingSafeEqual(provided, expected)) {
+//     return res.status(401).json({ error: 'Professor password required.' });
+//   }
+//   next();
+// }
 
 app.get('/api/state', async (_req, res, next) => {
   try {
